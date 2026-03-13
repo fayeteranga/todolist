@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la tâche</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            width:400px;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            margin-top:0;
+            color:#333;
+        }
+
+        p{
+            color:#666;
+            line-height:1.6;
+            margin-bottom:25px;
+        }
+
+        .buttons{
+            display:flex;
+            gap:10px;
+        }
+
+        a{
+            text-decoration:none;
+            padding:10px 15px;
+            border-radius:6px;
+            font-size:14px;
+            color:white;
+        }
+
+        .delete{
+            background:#e74c3c;
+        }
+
+        .delete:hover{
+            background:#c0392b;
+        }
+
+        .edit{
+            background:#3498db;
+        }
+
+        .edit:hover{
+            background:#2c80b4;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:10px;
+            font-size:14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 th:text="${tache.titre}">Titre</h1>
+
+    <div th:if="${erreur != null}" class="error">
+        La suppression a rencontré une erreur, veuillez réessayer.
+    </div>
+
+    <p th:text="${tache.description}">Description</p>
+
+    <div class="buttons">
+        <a th:href="@{'/supprime/' + ${tache.id}}" class="delete">Supprimer</a>
+        <a th:href="@{'/update/' + ${tache.id}}" class="edit">Modifier</a>
+    </div>
+
+</div>
+
+</body>
+</html>
